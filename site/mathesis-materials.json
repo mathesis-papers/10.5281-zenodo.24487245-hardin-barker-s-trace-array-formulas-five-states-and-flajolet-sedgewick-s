@@ -1,0 +1,11 @@
+{
+  "schema": "mathesis.materials.v1",
+  "work": "hardin-barker-trace-array-formulas",
+  "version": 2,
+  "repository_url": "https://github.com/mathesis-papers/hardin-barker-trace-array-formulas",
+  "site_url": "https://papers.trureturing.org/hardin-barker-trace-array-formulas/",
+  "doi": null,
+  "reading": {},
+  "slides": [],
+  "visualizations": []
+}

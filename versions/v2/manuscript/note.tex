@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Hardin--Barker's trace-array formulas:\\
+five states and Flajolet--Sedgewick's word enumeration}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{17 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For OEIS A185858 and A185859, NAME and FORMULA, revision 9
+(17 April 2018), we prove Hardin's empirical recurrences and
+Barker's generating-function formulas for binary arrays of widths
+three and four using Flajolet--Sedgewick's weighted-word enumeration
+(2009, Example III.24, equation (70)) and a five-state matrix,
+respectively. The width-three recurrence is
+$a_{n+2}=4a_{n+1}+9a_n$, with $a_1=4$ and $a_2=22$;
+it also proves Barker's radical expression. The width-four
+recurrence has characteristic polynomial
+$z^5-6z^4-17z^3+36z^2-24z+6$.
+These formulas determine the first two rows and columns of
+OEIS A185866. For its entire rectangular table, we prove symmetry
+and the integrality of the normalization by $128$.
+\end{abstract}
+
+\section{The question and its answer}
+R. H. Hardin's sequence counts binary arrays whose neighboring contiguous
+$3\times3$ blocks have different ordinary traces, divided by $128$
+\cite{oeis}. Colin Barker conjectured a rational generating function and
+a radical expression for this sequence in 2018. We prove both formulas
+and the recurrence recorded as empirical in the same entry.
+We also prove the fifth-order recurrence and empirical generating
+function in the adjacent width-four entry \cite{four}.
+For width three, the diagonal-word correspondence makes Barker's
+generating function a specialization of the established Smirnov-word
+formula, as presented by Flajolet and Sedgewick following Goulden
+and Jackson \cite[Example III.24]{fs}. We give that specialization
+and an elementary two-state proof. For width four, adjacent
+diagonal triples overlap; five complement-paired states retain
+their shared information and give the specified fifth-order recurrence.
+
+For an integer $n\geq1$, let $B=(b_{r,c})$ be an $(n+2)\times3$ array,
+with $0\leq r\leq n+1$, $0\leq c\leq2$, and $b_{r,c}\in\{0,1\}$.
+The trace of the block starting in row $i$ is
+\[
+ t_i=b_{i,0}+b_{i+1,1}+b_{i+2,2},\qquad 0\leq i<n.
+\]
+Call $B$ valid when $t_i\ne t_{i+1}$ for $0\leq i<n-1$.
+There is just one block column, so there are no horizontal pairs of
+neighboring blocks. Let $C_n$ be the number of valid arrays and put
+$a_n=C_n/128$, with division in the rational numbers. Arrays are counted
+literally, without identifying symmetries or imposing periodic boundaries.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\geq1$, the number $C_n$ is divisible by $128$.
+The normalized counts satisfy
+\begin{equation}\label{eq:rec}
+ a_1=4,\qquad a_2=22,\qquad
+ a_{n+2}=4a_{n+1}+9a_n\quad(n\geq1).
+\end{equation}
+Consequently, as an identity of formal power series over $\mathbb Q$,
+\begin{equation}\label{eq:gf}
+ \sum_{n\geq1}a_nx^n=\frac{2x(2+3x)}{1-4x-9x^2},
+\end{equation}
+and, with $\sqrt{13}$ the positive real square root,
+\begin{equation}\label{eq:radical}
+ a_n=\frac{(2-\sqrt{13})^n(-4+\sqrt{13})
+             +(2+\sqrt{13})^n(4+\sqrt{13})}{3\sqrt{13}}.
+\end{equation}
+\end{theorem}
+
+The sequence starts at $n=1$. The constant coefficient in
+\eqref{eq:gf} is zero by definition of the displayed sum; it does not
+assign a source-sequence value to $a_0$.
+
+\section{Disjoint triples and the two-state recurrence}
+\begin{lemma}\label{lem:words}
+Let $W_n$ be the number of words $(d_0,\ldots,d_{n-1})$ of binary triples
+$d_i\in\{0,1\}^3$ whose successive coordinate sums differ. Then
+$C_n=64W_n$. Equivalently,
+\begin{equation}\label{eq:weights}
+ W_n=\sum_{\substack{s_0,\ldots,s_{n-1}\in\{0,1,2,3\}\\
+                         s_i\ne s_{i+1}\ (0\leq i<n-1)}}
+                  \prod_{i=0}^{n-1}\binom3{s_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Associate to $B$ the triples $d_i=(b_{i,0},b_{i+1,1},b_{i+2,2})$.
+If the same array cell occurs in two triples, its column $c$ agrees
+and its row satisfies $i+c=j+c$, so $i=j$. Thus the $n$ triples use
+$3n$ distinct cells. The array has $3(n+2)$ cells in total, leaving
+six cells unrestricted. Prescribing the triples therefore has exactly
+$2^6=64$ completions, and validity is precisely the unequal-sum
+condition on consecutive triples. A triple of sum $s$ has
+$\binom3s$ choices, which gives \eqref{eq:weights}.
+\end{proof}
+
+For $s\in\{0,1,2,3\}$, let $E_n(s)$ count the words in Lemma~\ref{lem:words}
+whose last triple has sum $s$. Appending a triple gives
+\begin{equation}\label{eq:four}
+ E_1(s)=\binom3s,\qquad
+ E_{n+1}(s)=\binom3s\sum_{t\ne s}E_n(t).
+\end{equation}
+Complementing every bit is a bijection preserving validity and changing
+each sum $s$ into $3-s$. Hence
+\[
+ X_n:=E_n(0)=E_n(3),\qquad Y_n:=E_n(1)=E_n(2).
+\]
+The four equations \eqref{eq:four} become
+\begin{equation}\label{eq:two}
+ \begin{pmatrix}X_{n+1}\\Y_{n+1}\end{pmatrix}
+ =M\begin{pmatrix}X_n\\Y_n\end{pmatrix},\qquad
+ M=\begin{pmatrix}1&2\\6&3\end{pmatrix},\qquad
+ (X_1,Y_1)=(1,3).
+\end{equation}
+Since $W_n=2(X_n+Y_n)$, Lemma~\ref{lem:words} gives the exact integer identity
+\begin{equation}\label{eq:normalization}
+ C_n=128(X_n+Y_n),\qquad a_n=X_n+Y_n.
+\end{equation}
+This proves the divisibility, rather than assuming it in the normalization.
+
+\paragraph{The known weighted-word formula.}
+A Smirnov word has no equal adjacent letters. If $v_j$ marks each
+occurrence of letter $j$, its generating function, including the
+empty word, is \cite[Example III.24, equation (70)]{fs}
+\[
+ S(v_1,\ldots,v_r)=\left(1-\sum_{j=1}^r\frac{v_j}{1+v_j}\right)^{-1}.
+\]
+One obtains this identity by expanding each letter of a Smirnov
+word into a nonempty run: the generating function of all words is
+$S(v_1/(1-v_1),\ldots,v_r/(1-v_r))=(1-\sum_jv_j)^{-1}$,
+and the inverse substitution is $v_j\mapsto v_j/(1+v_j)$.
+With the four trace weights in Lemma~\ref{lem:words},
+\[
+ S(x,3x,3x,x)=\frac{(1+x)(1+3x)}{1-4x-9x^2}.
+\]
+Since $a_n=W_n/2$ for positive $n$, subtracting the empty word
+and dividing by two proves \eqref{eq:gf}. The correspondence to
+the literal arrays and the factor $128$ are supplied by
+Lemma~\ref{lem:words} and \eqref{eq:normalization}; the weighted-word
+enumeration itself is the cited result.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+From \eqref{eq:two}, $(X_2,Y_2)=(7,15)$, so the first two values of
+$a_n$ are $4$ and $22$. Direct multiplication gives
+\[
+ M^2=\begin{pmatrix}13&8\\24&21\end{pmatrix}=4M+9I.
+\]
+Applying this identity to $(X_n,Y_n)^{\mathsf T}$ and summing its
+coordinates proves \eqref{eq:rec} for every $n\geq1$.
+
+The generating function \eqref{eq:gf} follows from the weighted-word
+identity above; its denominator has constant term $1$ and is
+invertible as a formal power series.
+
+Finally put $r_\pm=2\pm\sqrt{13}$ and denote the right side of
+\eqref{eq:radical} by $b_n$. Each $r_\pm$ satisfies
+$r_\pm^2=4r_\pm+9$, so $b_{n+2}=4b_{n+1}+9b_n$.
+Writing $q=\sqrt{13}$, its first two numerators are
+\[
+ (2-q)(-4+q)+(2+q)(4+q)=12q,
+\]
+\[
+ (17-4q)(-4+q)+(17+4q)(4+q)=66q.
+\]
+Thus $b_1=4$, $b_2=22$; the denominator $3q$ is nonzero.
+Induction in \eqref{eq:rec} now proves $a_n=b_n$ for all $n\geq1$.
+\end{proof}
+
+\section{Rectangular arrays and a five-state corollary}
+For positive integers $n,k$, let $T(n,k)$ denote the number of
+$(n+2)\times(k+2)$ binary arrays in OEIS A185866, divided by $128$:
+traces of horizontally or vertically adjacent contiguous $3\times3$
+blocks must differ \cite{table}.
+\begin{corollary}\label{cor:table}
+For all positive integers $n,k$, $T(n,k)$ is an integer and
+$T(n,k)=T(k,n)$. In particular,
+$T(n,1)=T(1,n)=a_n$, with $a_n$ given by Theorem~\ref{thm:main}.
+\end{corollary}
+\begin{proof}
+The cells used in at least one block trace are exactly those with
+$-(k-1)\leq r-c\leq n-1$. Indeed, a used cell has
+$(r,c)=(i+d,j+d)$ for $0\leq i<n$, $0\leq j<k$, $0\leq d\leq2$.
+Conversely, for a cell satisfying the displayed bounds one can choose
+an integer
+\[
+ \max(0,r-n+1,c-k+1)\leq d\leq\min(2,r,c);
+\]
+the interval is nonempty by those bounds and the array dimensions.
+The unused cells are the three upper-right and three lower-left
+corner cells. Each assignment to the used cells therefore has $64$
+extensions. Complementation of all used bits has no fixed point and
+changes each trace $t$ to $3-t$, preserving every inequality.
+The number of valid assignments to used cells is even, proving
+divisibility of the literal array count by $128$.
+
+Transposition is a
+bijection between the valid arrays of dimensions $(n+2)\times(k+2)$
+and $(k+2)\times(n+2)$: it preserves each block's ordinary trace and
+interchanges horizontal and vertical neighboring pairs. Hence
+$T(n,k)=T(k,n)$. The case $k=1$ is the definition of $C_n/128$.
+\end{proof}
+
+Write $b_n=T(n,2)$ for the width-four sequence A185859.
+Hardin recorded its recurrence as empirical in 2011; Barker added
+the empirical generating function in 2018 \cite{four}.
+
+\begin{corollary}\label{cor:four}
+For every $n\geq1$, $T(2,n)=T(n,2)=b_n$, where
+\[
+ (b_1,b_2,b_3,b_4,b_5)=(22,164,1254,9604,73542),
+\]
+\begin{equation}
+ b_{n+5}=6b_{n+4}+17b_{n+3}-36b_{n+2}+24b_{n+1}-6b_n.
+ \label{eq:fourrec}
+\end{equation}
+Its generating function is
+\begin{equation}\label{eq:fourgf}
+ \sum_{n\geq1}b_nx^n=
+ \frac{2x(11+16x-52x^2+42x^3-12x^4)}
+ {1-6x-17x^2+36x^3-24x^4+6x^5}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $L_i$ and $R_i$ be the traces of the left and right blocks in
+block row $i$, $0\leq i<n$. For $n\geq2$, group the used cells into
+the disjoint four-bit words
+\[
+ (b_{i,0},b_{i+1,1},b_{i+2,2},b_{i+3,3}),\qquad 0\leq i\leq n-2,
+\]
+and the two boundary triples of sums $R_0$ and $L_{n-1}$.
+A four-bit word has state $(p,q)$, the sums of its first and last
+three bits; thus it supplies $(L_i,R_{i+1})$.
+Its possible states have $|p-q|\leq1$ in $\{0,1,2,3\}^2$.
+Complementation pairs them into the five orbits represented, in order, by
+\[
+ (0,0),\ (0,1),\ (1,0),\ (1,1),\ (1,2).
+\]
+The respective numbers of words are
+$w=(1,1,1,3,2)^{\mathsf T}$; their complements have the same weights.
+For example, equal sums $1$ arise from $1001$, $0100$, $0010$,
+whereas sums $(1,2)$ arise from $0101$, $0011$.
+
+For a state $(p,q)$, either boundary triple must have sum different
+from both $p$ and $q$. Its number of choices is
+$h(p,q)=8-\sum_{s\in\{p,q\}}\binom3s$, where the set removes a
+repeated value. On the five representatives this gives
+$h=(7,4,4,5,2)^{\mathsf T}$.
+A state $(p,q)$ may precede $(p',q')$ precisely when
+\[
+ p'\ne p,\qquad p'\ne q,\qquad q'\ne q.
+\]
+These are respectively the left vertical, horizontal, and right
+vertical inequalities at their shared block row.
+Let $v_j$ count configurations ending at representative $j$, with
+the initial boundary triple included. Complementation makes the
+count at its partner equal. Appending a word therefore gives
+the five-state transfer matrix
+\[
+ M_4=\begin{pmatrix}
+ 1&1&1&2&2\\
+ 1&1&1&1&1\\
+ 1&1&1&1&0\\
+ 6&3&3&3&0\\
+ 4&0&2&0&0
+ \end{pmatrix},\qquad
+ v=(7,4,4,15,4)^{\mathsf T}.
+\]
+Each entry in row $j$ is $w_j$ times the number of members of
+the source orbit satisfying the three displayed inequalities.
+The six unused bits contribute $64$, while the two members of
+each final orbit contribute $2$. After division by $128$,
+\begin{equation}\label{eq:five}
+ b_n=h^{\mathsf T}M_4^{\,n-2}v\qquad(n\geq2).
+\end{equation}
+For $n=1$ there are two independent triples with unequal sums, so
+$b_1=(8^2-\sum_{s=0}^3\binom3s^2)/2=(64-20)/2=22$.
+
+Expanding the determinant gives
+\[
+ \det(zI-M_4)=z^5-6z^4-17z^3+36z^2-24z+6.
+\]
+Cayley--Hamilton and \eqref{eq:five} imply \eqref{eq:fourrec}
+for $n\geq2$. Successive products in \eqref{eq:five} give
+$b_2=164$, $b_3=1254$, $b_4=9604$, $b_5=73542$, $b_6=563180$.
+The remaining case $n=1$ follows from
+\[
+ 563180=6(73542)+17(9604)-36(1254)+24(164)-6(22).
+\]
+Multiplying the series by the denominator of \eqref{eq:fourgf}
+now leaves $22x+32x^2-104x^3+84x^4-24x^5$; the recurrence
+cancels every subsequent coefficient. This proves \eqref{eq:fourgf}.
+The transposed values follow from Corollary~\ref{cor:table}.
+\end{proof}
+
+For $1\leq j\leq8$, the sequence A$(185857+j)$ counts exactly
+$T(n,j)$ by its NAME. Thus the column identifications in those
+entries follow from the definitions, and their first two terms are
+$a_j$ and $b_j$, respectively, by transposition and
+Corollaries~\ref{cor:table} and \ref{cor:four}.
+
+\begin{corollary}\label{cor:rational}
+For every fixed positive integer $k$, the series
+$\sum_{n\geq1}T(n,k)x^n$ is rational over $\mathbb Q$.
+\end{corollary}
+\begin{proof}
+Use the finite-state transfer method \cite[\S4.7.1]{stanley}.
+Read the binary array one row at a time. After the first block row,
+retain the last two binary rows and the vector of $k$ block traces
+in the preceding block row. There are finitely many such states,
+depending only on $k$. A new binary row determines its new trace
+vector; admit it exactly when all its horizontal inequalities and
+all vertical inequalities with the old vector hold. This defines
+an integer matrix $N_k$ and boundary vectors $u_k,v_k$ with literal
+count $u_k^{\mathsf T}N_k^{n-1}v_k$. Thus the required series is
+$x u_k^{\mathsf T}(I-xN_k)^{-1}v_k/128$, a rational function.
+\end{proof}
+
+\section{Source coverage and verification}
+The table distinguishes assertions in the sources from consequences
+not posed there. The higher-width empirical recurrences are not
+implied by the two small matrices.
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.53\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}}
+\toprule
+Source statement & Coverage\\
+\midrule
+A185858, FORMULA: empirical recurrence & Proved in \eqref{eq:rec}\\
+A185858, Barker's generating function & Proved via Flajolet--Sedgewick (2009), \eqref{eq:gf}\\
+A185858, Barker's radical expression & Proved in \eqref{eq:radical}\\
+A185858, COMMENT: column 1 of A185866 & Proved, Corollary~\ref{cor:table}\\
+A185859, FORMULA: empirical recurrence and generating function & Proved, Corollary~\ref{cor:four}\\
+A185859--A185865, COMMENT: column identifications & Proved by the definitions\\
+A185866, COMMENT: displayed boundary values & Confirmed; all-length borders in Corollaries~\ref{cor:table}--\ref{cor:four}\\
+A185860--A185863, FORMULA: specific empirical recurrences & Not covered\\
+A185864--A185865: full sequences & Not covered beyond their first two terms\\
+A185866: symmetry and integral normalization & Not posed; proved, Corollary~\ref{cor:table}\\
+A185866: rationality for fixed width & Not posed; proved, Corollary~\ref{cor:rational}\\
+A185866: interior $n,k\geq3$ & Not covered by the strip formulas\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Formal statement.}
+The pinned Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/e072713035e715a2a3a08b13040b1d6e5e552731/D5/S3/Combinatorics/TraceArrays/HardinA185858.lean}{\texttt{HardinA185858.result}}
+has full namespace
+\texttt{D5.S3.Combinatorics.TraceArrays.HardinA185858}.
+It proves the conjunction of \eqref{eq:gf} and \eqref{eq:radical}, using
+literal binary matrices, natural-valued block traces, rational division by
+$128$, and positive indices for the radical formula. Its series has zero
+constant coefficient. The recurrence is a supporting lemma in that file;
+the exported \texttt{result} is the conjunction of the two formulas,
+not a separate assertion of the rectangular or width-four results.
+Corollaries~\ref{cor:table}--\ref{cor:rational} have written proofs here.
+
+\paragraph{Finite checks and data.}
+The accompanying \texttt{verify.py} checks the literal array model,
+the two transfer reductions, both recurrences and generating functions,
+and the radical formula using exact arithmetic. It compares both strip
+sequences with Hardin's published data. Its output specifies all finite
+ranges; the all-length conclusions follow from the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} R. H. Hardin, with formulas conjectured by Colin Barker,
+\emph{A185858}, The On-Line Encyclopedia of Integer Sequences,
+created 5 February 2011, revision 9, 17 April 2018.
+NAME, FORMULA, COMMENT; offset $1$.
+\url{https://oeis.org/A185858}.
+
+\bibitem{table} R. H. Hardin, \emph{A185866}, The On-Line Encyclopedia
+of Integer Sequences, created 5 February 2011, revision 9,
+3 October 2025. NAME and COMMENT.
+\url{https://oeis.org/A185866}.
+
+\bibitem{four} R. H. Hardin, with an empirical generating function
+by Colin Barker, \emph{A185859}, The On-Line Encyclopedia of
+Integer Sequences, created 5 February 2011, revision 9, 17 April 2018.
+NAME, FORMULA, COMMENT. \url{https://oeis.org/A185859}.
+
+\bibitem{stanley} R. P. Stanley, \emph{Enumerative Combinatorics},
+vol.~1, second-edition manuscript, version of 15 July 2011,
+\S4.7.1, pp.~573--574.
+\url{https://math.mit.edu/~rstan/ec/ec1.pdf}.
+
+\bibitem{fs} P. Flajolet and R. Sedgewick,
+\emph{Analytic Combinatorics}, Cambridge University Press, 2009,
+Example III.24, pp.~204--205, especially equation (70).
+\url{https://algo.inria.fr/flajolet/Publications/book.pdf}.
+\end{thebibliography}
+
+\bigskip\noindent\small
+\copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\url{https://creativecommons.org/licenses/by/4.0/}.
+\end{document}

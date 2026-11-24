@@ -1,0 +1,48 @@
+{
+  "id": "hardin-barker-trace-array-formulas",
+  "revision": 2,
+  "problem_ids": ["hardin185858"],
+  "topic": "Hardin–Barker trace-array formulas in widths three and four, rectangular symmetry and divisibility, and rationality at every fixed width",
+  "title": "Hardin–Barker's trace-array formulas: five states and Flajolet–Sedgewick's word enumeration",
+  "creators": [
+    {"name": "Ma, Haobo", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Zhang, Wenlin", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "For OEIS A185858 and A185859, NAME and FORMULA, revision 9 (17 April 2018), we prove Hardin's empirical recurrences and Barker's generating-function formulas for binary arrays of widths three and four using Flajolet–Sedgewick's weighted-word enumeration (2009, Example III.24, equation (70)) and a five-state matrix, respectively. The width-three recurrence is a(n+2)=4a(n+1)+9a(n), with a(1)=4 and a(2)=22; it also proves Barker's radical expression. The width-four recurrence has characteristic polynomial z^5-6z^4-17z^3+36z^2-24z+6. These formulas determine the first two rows and columns of OEIS A185866. For its entire rectangular table, we prove symmetry and the integrality of the normalization by 128.",
+  "summary": "Written all-length proofs give the width-three and width-four recurrences and generating functions, the width-three radical expression, T(n,k)=T(k,n), integral normalized counts for every positive n,k, and a rational generating function for each fixed width. The width-three weighted-word enumeration specializes Flajolet–Sedgewick (2009), following Goulden–Jackson. Specific higher-width empirical recurrences are outside the two strip formulas.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/e072713035e715a2a3a08b13040b1d6e5e552731/D5/S3/Combinatorics/TraceArrays/HardinA185858.lean",
+  "source_urls": ["https://oeis.org/A185858", "https://oeis.org/A185859", "https://oeis.org/A185866", "https://algo.inria.fr/flajolet/Publications/book.pdf"],
+  "posing_locator": "OEIS A185858 and A185859, NAME and FORMULA, revision 9, 17 April 2018; offset 1; related table A185866, revision 9, 3 October 2025",
+  "coverage": [
+    {"source_item": "A185858 empirical recurrence", "status": "proved", "location": "Theorem 1, equation (1)"},
+    {"source_item": "A185858 Barker generating function", "status": "proved", "location": "Theorem 1, equation (2); specialization of Flajolet–Sedgewick (2009), Example III.24, equation (70)"},
+    {"source_item": "A185858 Barker radical expression", "status": "proved", "location": "Theorem 1, equation (3)"},
+    {"source_item": "A185859 empirical recurrence and generating function", "status": "proved", "location": "Corollary 4"},
+    {"source_item": "A185866 first two columns and first two rows", "status": "proved", "location": "Corollaries 3 and 4"},
+    {"source_item": "A185858–A185865 column identifications", "status": "proved", "location": "Section 3, definitions and transposition"},
+    {"source_item": "A185866 symmetry and integral normalization", "status": "not-posed-proved", "location": "Corollary 3"},
+    {"source_item": "A185866 fixed-width rationality", "status": "not-posed-proved", "location": "Corollary 5, finite-state specialization of the transfer-matrix method"},
+    {"source_item": "A185860–A185863 specific empirical recurrences", "status": "not-covered", "location": "Section 4"},
+    {"source_item": "A185864–A185865 terms beyond their first two", "status": "not-covered", "location": "Section 4"},
+    {"source_item": "A185866 interior n,k>=3", "status": "not-covered", "location": "Section 4; symmetry, integrality and fixed-width rationality still apply"}
+  ],
+  "formal_coverage": {
+    "declaration": "D5.S3.Combinatorics.TraceArrays.HardinA185858.result",
+    "commit": "e072713035e715a2a3a08b13040b1d6e5e552731",
+    "statement": "The exported result is the conjunction of the width-three zero-constant generating-series identity over the rationals and radical formula over the reals for every natural n>=1. The width-three recurrence and normalization are private supporting lemmas. Corollaries 3–5, including all width-four and rectangular conclusions, are written proofs."
+  },
+  "finite_check_coverage": "Width three: literal arrays n=1..4; independent row counts, four/two states and 200 published terms n=1..200; radical n=1..200 in an exact quadratic ring. Width four: literal arrays n=1..3; independent row counts and 200 published terms n=1..200; ten/five states n=2..200; exact characteristic polynomial and matrix polynomial identity. Both generating-function products through degree 200. Six small rectangles and used-cell identity for 1<=n,k<=20. All arithmetic is exact integer arithmetic.",
+  "data_attribution": {
+    "file": "a185858-bfile.txt",
+    "creator": "R. H. Hardin",
+    "url": "https://oeis.org/A185858/b185858.txt",
+    "license": "cc-by-sa-4.0"
+  },
+  "additional_data_attribution": {
+    "file": "a185859-bfile.txt",
+    "creator": "R. H. Hardin",
+    "url": "https://oeis.org/A185859/b185859.txt",
+    "license": "cc-by-sa-4.0"
+  }
+}

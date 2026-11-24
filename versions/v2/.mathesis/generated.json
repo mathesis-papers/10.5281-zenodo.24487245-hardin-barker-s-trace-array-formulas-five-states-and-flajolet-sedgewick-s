@@ -1,0 +1,42 @@
+{
+  "generated_paths": [
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    "LICENSES/CC-BY-4.0.txt",
+    "README.md",
+    "formalization/nodes.json",
+    "manuscript/README.md",
+    "manuscript/a185858-bfile.txt",
+    "manuscript/a185859-bfile.txt",
+    "manuscript/metadata.json",
+    "manuscript/note.tex",
+    "manuscript/source-manifest.json",
+    "manuscript/verification.json",
+    "manuscript/verify.py",
+    "paper.json",
+    "paper.pdf",
+    "source.archive"
+  ],
+  "generator_version": "0.1.0",
+  "sha256": {
+    "CHANGELOG.md": "0523733454bec747ecdcf99fcc835598094be396650eeaafbc35ee5a86ad0d38",
+    "CITATION.cff": "bc7f687d4805ede9ab2591fba4985d864f83d3baa584613f1affd398c31c1f02",
+    "CONTRIBUTING.md": "fafd66e63160b2a88f433af56d2af2b0f7bf6ed2fd417d46b54446ce07c627ff",
+    "LICENSES/CC-BY-4.0.txt": "58230517b7895aa219ff46a6ed63e67057a1582fb9ea054b16728a8c13525650",
+    "README.md": "913471277b83cbf604aed787f549bf3187727037b467a99c775e46ce94140db3",
+    "formalization/nodes.json": "bd4934af0c1d723ec39ba3d5dbdbaa202189bca6ab20c08033a1886b7fa98941",
+    "manuscript/README.md": "6ab32dfdc7825347b3764749886fb05b66b0658bba5350b4414d7cd2d5e74fdb",
+    "manuscript/a185858-bfile.txt": "599f9346143b6a86177506ba8c680271d96cf5355f6b08d4328ff8808601da4e",
+    "manuscript/a185859-bfile.txt": "9dc84e3b38afd9b2e60a2924a5306149b94e744cb669db029b47c2857987379f",
+    "manuscript/metadata.json": "a427262d800051cdc542e84ab27ac21df463caf1d3f82674a917c0b6c0585f38",
+    "manuscript/note.tex": "dfb862539c7a58c44d5007927a0a33f57e42d0c6545d5a355dd6f8baa4b2cd6c",
+    "manuscript/source-manifest.json": "9935eb1932bd7b41e42e0fbad3863be481efae728a5977f5ca2c2fc1fac1a81e",
+    "manuscript/verification.json": "86124e1d8f454840f0ab5625e9be27b0902ad5a8df6e8ec135754c3ac621121f",
+    "manuscript/verify.py": "501157b98c9aa0d95dbacdb1fd6bf77c3e7de4e6f1d1b8877956954d3e655576",
+    "paper.json": "a50b39e20bca72fcd0de6941e324375cce1ade694a8d9d1d0bc1ab37d0f8d696",
+    "paper.pdf": "c3b9ff1860fa35a78c98a7e51145f0a23990fead25bb615cc2b07b9fb373813e",
+    "source.archive": "6b2f04b0c870f203530ebe3ca6ae6894491d5e9c54696953dfb3cfae3677d5e3"
+  },
+  "snapshot_identity": "6fcd0acdcd216bbff7060c0af4a0af2478c104fdacccf289e87678f45360b797"
+}

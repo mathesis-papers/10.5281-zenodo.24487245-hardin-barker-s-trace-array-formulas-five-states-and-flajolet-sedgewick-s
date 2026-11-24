@@ -1,0 +1,66 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 85711,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "c3b9ff1860fa35a78c98a7e51145f0a23990fead25bb615cc2b07b9fb373813e",
+      "sha256": "c3b9ff1860fa35a78c98a7e51145f0a23990fead25bb615cc2b07b9fb373813e"
+    },
+    "source": {
+      "bytes": 34633,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "6b2f04b0c870f203530ebe3ca6ae6894491d5e9c54696953dfb3cfae3677d5e3",
+      "sha256": "6b2f04b0c870f203530ebe3ca6ae6894491d5e9c54696953dfb3cfae3677d5e3"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For OEIS A185858 and A185859, NAME and FORMULA, revision 9 (17 April 2018), we prove Hardin's empirical recurrences and Barker's generating-function formulas for binary arrays of widths three and four using Flajolet–Sedgewick's weighted-word enumeration (2009, Example III.24, equation (70)) and a five-state matrix, respectively. The width-three recurrence is a(n+2)=4a(n+1)+9a(n), with a(1)=4 and a(2)=22; it also proves Barker's radical expression. The width-four recurrence has characteristic polynomial z^5-6z^4-17z^3+36z^2-24z+6. These formulas determine the first two rows and columns of OEIS A185866. For its entire rectangular table, we prove symmetry and the integrality of the normalization by 128.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "lean_source": {
+      "revision": "e072713035e715a2a3a08b13040b1d6e5e552731",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/e072713035e715a2a3a08b13040b1d6e5e552731/D5/S3/Combinatorics/TraceArrays/HardinA185858.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 85711,
+      "sha256": "c3b9ff1860fa35a78c98a7e51145f0a23990fead25bb615cc2b07b9fb373813e",
+      "url": "/api/v1/collected-papers/hardin-barker-trace-array-formulas/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-24T01:25:31.829327223Z",
+    "record": "hardin-barker-trace-array-formulas",
+    "repository_name": "hardin-barker-trace-array-formulas",
+    "source": {
+      "bytes": 34633,
+      "sha256": "6b2f04b0c870f203530ebe3ca6ae6894491d5e9c54696953dfb3cfae3677d5e3",
+      "url": "/api/v1/collected-papers/hardin-barker-trace-array-formulas/files/source?version=2"
+    },
+    "title": "Hardin–Barker's trace-array formulas: five states and Flajolet–Sedgewick's word enumeration",
+    "versions": [
+      {
+        "previous_version": null,
+        "published_on": "2026-11-24T01:25:31.829327223Z",
+        "revision": "2",
+        "version": 2
+      }
+    ],
+    "work": "hardin-barker-trace-array-formulas"
+  }
+}

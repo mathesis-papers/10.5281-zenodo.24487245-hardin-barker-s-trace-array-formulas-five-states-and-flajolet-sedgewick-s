@@ -1,0 +1,138 @@
+{
+  "arithmetic": "exact integers",
+  "first_ten_terms": [
+    4,
+    22,
+    124,
+    694,
+    3892,
+    21814,
+    122284,
+    685462,
+    3842404,
+    21538774
+  ],
+  "four_state_and_two_state_range": [
+    1,
+    200
+  ],
+  "generating_function_product_degree_range": [
+    0,
+    200
+  ],
+  "literal_array_counts": {
+    "1": 512,
+    "2": 2816,
+    "3": 15872,
+    "4": 88832
+  },
+  "published_table_sha256": "599f9346143b6a86177506ba8c680271d96cf5355f6b08d4328ff8808601da4e",
+  "published_table_terms_compared": 200,
+  "published_table_url": "https://oeis.org/A185858/b185858.txt",
+  "quadratic_arithmetic": "Integer coefficient pairs represent u+v*sqrt(13), with sqrt(13)^2=13.",
+  "radical_formula_range": [
+    1,
+    200
+  ],
+  "rectangular_cell_identity": {
+    "horizontal_range": [
+      1,
+      20
+    ],
+    "unused_cells": 6,
+    "vertical_range": [
+      1,
+      20
+    ]
+  },
+  "rectangular_normalized_counts": {
+    "1,1": 4,
+    "1,2": 22,
+    "1,3": 124,
+    "2,1": 22,
+    "2,2": 164,
+    "3,1": 124
+  },
+  "recurrence_index_range": [
+    1,
+    198
+  ],
+  "row_extension_range": [
+    1,
+    200
+  ],
+  "scope": "Finite enumeration and recurrence checks; the all-length proof is in note.tex.",
+  "status": "pass",
+  "width_four": {
+    "characteristic_polynomial_constant_first": [
+      6,
+      -24,
+      36,
+      -17,
+      -6,
+      1
+    ],
+    "generating_function_product_degree_range": [
+      0,
+      200
+    ],
+    "independent_row_extension_range": [
+      1,
+      200
+    ],
+    "literal_array_counts": {
+      "1": 2816,
+      "2": 20992,
+      "3": 160512
+    },
+    "matrix": [
+      [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        6,
+        3,
+        3,
+        3,
+        0
+      ],
+      [
+        4,
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    "matrix_polynomial_identity": "zero matrix",
+    "published_table_sha256": "9dc84e3b38afd9b2e60a2924a5306149b94e744cb669db029b47c2857987379f",
+    "published_table_url": "https://oeis.org/A185859/b185859.txt",
+    "published_terms_compared": 200,
+    "recurrence_index_range": [
+      1,
+      195
+    ],
+    "ten_state_and_five_state_range": [
+      2,
+      200
+    ]
+  }
+}

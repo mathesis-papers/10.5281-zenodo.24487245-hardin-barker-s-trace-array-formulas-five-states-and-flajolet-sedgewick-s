@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "main_source": "note.tex",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 4273,
+      "sha256": "6ab32dfdc7825347b3764749886fb05b66b0658bba5350b4414d7cd2d5e74fdb"
+    },
+    {
+      "name": "a185858-bfile.txt",
+      "bytes": 16009,
+      "sha256": "599f9346143b6a86177506ba8c680271d96cf5355f6b08d4328ff8808601da4e"
+    },
+    {
+      "name": "a185859-bfile.txt",
+      "bytes": 18852,
+      "sha256": "9dc84e3b38afd9b2e60a2924a5306149b94e744cb669db029b47c2857987379f"
+    },
+    {
+      "name": "metadata.json",
+      "bytes": 5218,
+      "sha256": "a427262d800051cdc542e84ab27ac21df463caf1d3f82674a917c0b6c0585f38"
+    },
+    {
+      "name": "note.tex",
+      "bytes": 17562,
+      "sha256": "dfb862539c7a58c44d5007927a0a33f57e42d0c6545d5a355dd6f8baa4b2cd6c"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 2364,
+      "sha256": "86124e1d8f454840f0ab5625e9be27b0902ad5a8df6e8ec135754c3ac621121f"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 12677,
+      "sha256": "501157b98c9aa0d95dbacdb1fd6bf77c3e7de4e6f1d1b8877956954d3e655576"
+    }
+  ]
+}
