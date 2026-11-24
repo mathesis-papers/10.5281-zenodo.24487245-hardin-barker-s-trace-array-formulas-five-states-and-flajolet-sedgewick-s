@@ -5,13 +5,15 @@
 For OEIS A185858 and A185859, NAME and FORMULA, revision 9 (17 April 2018), we prove Hardin's empirical recurrences and Barker's generating-function formulas for binary arrays of widths three and four using Flajolet–Sedgewick's weighted-word enumeration (2009, Example III.24, equation (70)) and a five-state matrix, respectively. The width-three recurrence is a(n+2)=4a(n+1)+9a(n), with a(1)=4 and a(2)=22; it also proves Barker's radical expression. The width-four recurrence has characteristic polynomial z^5-6z^4-17z^3+36z^2-24z+6. These formulas determine the first two rows and columns of OEIS A185866. For its entire rectangular table, we prove symmetry and the integrality of the normalization by 128.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24487246](https://doi.org/10.5281/zenodo.24487246)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24487245](https://doi.org/10.5281/zenodo.24487245)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [hardin-barker-trace-array-formulas](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin-barker-trace-array-formulas?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Hardin–Barker's trace-array formulas: five states and Flajolet–Sedgewick's word enumeration. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin-barker-trace-array-formulas?version=2
+Haobo Ma, Wenlin Zhang (2026). Hardin–Barker's trace-array formulas: five states and Flajolet–Sedgewick's word enumeration. Mathesis, version 2. https://doi.org/10.5281/zenodo.24487246
 
 ## Statement progress
 

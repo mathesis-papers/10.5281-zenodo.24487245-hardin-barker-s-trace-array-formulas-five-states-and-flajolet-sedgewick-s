@@ -28,9 +28,9 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": null,
+    "concept_doi": "10.5281/zenodo.24487245",
     "current_version": 2,
-    "doi": null,
+    "doi": "10.5281/zenodo.24487246",
     "lean_source": {
       "revision": "e072713035e715a2a3a08b13040b1d6e5e552731",
       "url": "https://github.com/the-omega-institute/trureturing/blob/e072713035e715a2a3a08b13040b1d6e5e552731/D5/S3/Combinatorics/TraceArrays/HardinA185858.lean"
