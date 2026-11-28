@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24487245",
     "current_version": 2,
     "doi": "10.5281/zenodo.24487246",
+    "kind": "note",
     "lean_source": {
       "revision": "e072713035e715a2a3a08b13040b1d6e5e552731",
       "url": "https://github.com/the-omega-institute/trureturing/blob/e072713035e715a2a3a08b13040b1d6e5e552731/D5/S3/Combinatorics/TraceArrays/HardinA185858.lean"
@@ -55,10 +56,12 @@
     "title": "Hardin–Barker's trace-array formulas: five states and Flajolet–Sedgewick's word enumeration",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-24T01:25:31.829327223Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "hardin-barker-trace-array-formulas"
