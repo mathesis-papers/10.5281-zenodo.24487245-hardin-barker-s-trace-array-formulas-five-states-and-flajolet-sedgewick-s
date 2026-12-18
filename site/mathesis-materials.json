@@ -1,6 +1,9 @@
 {
   "doi": "10.5281/zenodo.24487246",
-  "reading": {},
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.24487245-hardin-barker-s-trace-array-formulas-five-states-and-flajolet-sedgewick-s/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.24487245-hardin-barker-s-trace-array-formulas-five-states-and-flajolet-sedgewick-s/zh/"
+  },
   "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.24487245-hardin-barker-s-trace-array-formulas-five-states-and-flajolet-sedgewick-s",
   "schema": "mathesis.materials.v1",
   "site_url": "https://papers.trureturing.org/10.5281-zenodo.24487245-hardin-barker-s-trace-array-formulas-five-states-and-flajolet-sedgewick-s/",
